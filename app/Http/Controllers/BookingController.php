@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Booking;
+use App\Models\Breed;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
@@ -11,10 +12,15 @@ class BookingController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'breed' => ['required', 'string', 'max:100'],
+            'breed_id' => ['required', 'integer', 'exists:breeds,id'],
             'city' => ['required', 'in:Нижневартовск,Тюмень'],
             'phone' => ['required', 'string', 'max:30', 'regex:/^[0-9+\s()\-]+$/'],
         ]);
+
+        $breed = Breed::whereKey($validated['breed_id'])->where('is_active', true)->exists();
+        if (! $breed) {
+            return back()->withErrors(['breed_id' => 'Выберите доступную породу.'])->withInput();
+        }
 
         Booking::create($validated);
 

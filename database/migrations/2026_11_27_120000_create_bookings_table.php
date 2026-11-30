@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('bookings', function (Blueprint $table) {
             $table->id();
-            $table->string('breed', 100);
+            $table->foreignId('breed_id')->constrained()->restrictOnDelete();
             $table->string('city', 40);
             $table->string('phone', 30);
             $table->string('status', 30)->default('Новая');

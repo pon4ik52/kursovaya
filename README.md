@@ -69,7 +69,7 @@ The Laravel framework is open-sourced software licensed under the [MIT license](
 
 1. Выберите в панели PHP 8.1 и веб-сервер Apache 2.4 (либо модуль Apache вместе с Nginx).
 2. Запустите Open Server Panel. Папка проекта находится в domains/kursovaya; при корне домена на эту папку правило .htaccess передаёт сайт в Laravel-папку public.
-3. В терминале проекта выполните php artisan migrate, чтобы создать таблицу заявок bookings.
+3. В терминале проекта выполните `php artisan migrate --seed`, чтобы создать таблицы пород, услуг, цен и заявок и добавить начальный список пород.
 4. Откройте адрес домена, который Open Server Panel показывает для папки kursovaya.
 
 Папка public остаётся веб-папкой приложения. Если в настройках домена можно выбрать публичную папку, укажите F:\ospanel\domains\kursovaya\public; тогда корневой .htaccess не используется.

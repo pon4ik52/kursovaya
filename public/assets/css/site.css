@@ -1,5 +1,10 @@
 @font-face{font-family:CalibriLocal;src:url("../fonts/calibri.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:CalibriLocal;src:url("../fonts/calibrii.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:CalibriLocal;src:url("../fonts/calibril.ttf") format("truetype");font-weight:300;font-display:swap}
+@font-face{font-family:CalibriLocal;src:url("../fonts/calibrili.ttf") format("truetype");font-weight:300;font-style:italic;font-display:swap}
 @font-face{font-family:CalibriLocal;src:url("../fonts/calibrib.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:CalibriLocal;src:url("../fonts/calibriz.ttf") format("truetype");font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:PacificoLocal;src:url("../fonts/Pacifico-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:MyriadLocal;src:url("../fonts/Myriad-Pro-Semibold.ttf") format("truetype");font-weight:600;font-display:swap}
 @font-face{font-family:UkrainianDecor;src:url("../fonts/UkrainianDecor.TTF") format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:PhilosopherLocal;src:url("../fonts/Philosopher-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
@@ -7,7 +12,7 @@
 :root{--yellow:#f3c33b;--yellow-light:#f8df91;--graphite:#5b5b63;--text:#505057;--muted:#85858a;--border:#d5d4d1;--white:#fff;--max:1280px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--white);color:var(--text);font:16px/1.45 MyriadLocal,CalibriLocal,Arial,sans-serif}
+body{margin:0;background:var(--white);color:var(--text);font:16px/1.45 CalibriLocal,Arial,sans-serif}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 button,input,select{font:inherit}
@@ -23,7 +28,7 @@ button{cursor:pointer}
 .menu-button span{display:block;width:24px;height:2px;background:var(--graphite);margin:5px;border-radius:3px}
 .hero{padding-top:12px}
 .hero-top{display:flex;justify-content:space-between;align-items:center;margin:0 0 20px}
-.slogan{font:20px/1.1 UkrainianDecor,serif;color:var(--graphite);margin:0}
+.slogan{font:22px/1.25 PacificoLocal,cursive;color:var(--graphite);margin:0}
 .button{border:1px solid #77746b;border-radius:12px;display:inline-flex;justify-content:center;align-items:center;text-align:center;min-height:48px;padding:0 34px;font:600 16px/1.2 MyriadLocal,CalibriLocal,sans-serif;transition:transform .2s,box-shadow .2s,background-color .2s}
 .button:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(33,31,22,.14)}
 .button-yellow{background:var(--yellow);color:#5b5b63}
@@ -31,7 +36,7 @@ button{cursor:pointer}
 .hero-top .button{min-width:205px}
 .hero-image{width:100%;height:auto;object-fit:cover;border-radius:30px}
 .section{padding-top:100px}
-.script-title{font:52px/1.12 UkrainianDecor,serif;font-weight:400;color:var(--graphite);text-align:center;margin:0 0 52px}
+.script-title{font:48px/1.2 PacificoLocal,cursive;color:var(--graphite);text-align:center;margin:0 0 52px}
 .service-tools{display:flex;flex-direction:column;align-items:center;gap:24px}
 .pet-tabs{display:flex;overflow:hidden;border-radius:14px}
 .pet-tab{border:0;background:var(--yellow-light);color:#6b6a70;padding:13px 21px;min-height:54px;font:600 17px MyriadLocal,CalibriLocal,sans-serif}
@@ -40,7 +45,7 @@ button{cursor:pointer}
 .paw:before{content:"";position:absolute;width:11px;height:8px;background:#181818;border-radius:50%;bottom:0;left:4px}
 .paw:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:#181818;left:1px;top:0;box-shadow:6px -2px #181818,12px 0 #181818,16px 4px #181818}
 .service-search{height:36px;width:min(520px,100%);display:flex;align-items:center;border:1.5px solid #888;border-radius:30px;padding:0 13px}
-.service-search input{width:100%;border:0;outline:0;font:italic 15px UkrainianDecor,serif;color:var(--text);background:transparent}
+.service-search input{width:100%;border:0;outline:0;font:italic 15px CalibriLocal,Arial,sans-serif;color:var(--text);background:transparent}
 .service-search input::placeholder{color:#8b898a}
 .search-icon{width:13px;height:13px;border:2px solid #666;border-radius:50%;position:relative;flex:0 0 auto}
 .search-icon:after{content:"";position:absolute;width:6px;height:2px;background:#666;right:-5px;bottom:-3px;transform:rotate(45deg)}
@@ -90,13 +95,14 @@ button{cursor:pointer}
 .specialist-card .button{margin-top:19px;width:60%;min-height:48px}
 .specialist-underline{height:5px;width:41%;background:var(--graphite);margin:13px 0 0}
 .booking{margin-top:110px;border:2px solid #4f4e47;border-radius:20px;background:var(--yellow);padding:34px 44px 37px;text-align:center}
-.booking h2{font:30px/1.2 UkrainianDecor,serif;color:#615c53;margin:0 0 25px}
+.booking h2{font:30px/1.2 PacificoLocal,cursive;color:#615c53;margin:0 0 25px}
 .booking-form{display:flex;align-items:center;justify-content:center;gap:14px}
 .booking-form label{flex:1;max-width:250px}
 .booking-form select,.booking-form input{width:100%;height:58px;border:1px solid #eee;border-radius:17px;padding:0 18px;background:#fff;color:#5e5d62;font:18px UkrainianDecor,CalibriLocal,serif;outline-color:#79787f}
 .booking-form select:invalid{color:#888}
-.button-charcoal{min-width:190px;background:#5b5b63;color:#fff;border-color:#5b5b63;font:22px UkrainianDecor,serif}
-.booking-icon{width:58px;height:58px;border-radius:14px;object-fit:contain}
+.button-charcoal{width:190px;min-width:190px;height:58px;min-height:58px;background:#5b5b63;color:#fff;border-color:#5b5b63;font:22px UkrainianDecor,serif}
+.booking-link{width:190px;min-width:190px;height:58px;min-height:58px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;box-shadow:none}
+.booking-icon{width:44px;height:44px;object-fit:contain}
 .form-message{max-width:800px;margin:0 auto 18px;padding:12px 16px;border-radius:10px;text-align:left;font:16px CalibriLocal,sans-serif}
 .form-message.success{background:#eff8ed;color:#346c32}
 .form-message.error{background:#fff1ef;color:#8b2722}
@@ -104,14 +110,8 @@ button{cursor:pointer}
 .contacts-section .script-title{margin-bottom:48px}
 .contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .contact-card{height:300px;position:relative;border-radius:22px;overflow:hidden;background:#e8e6d9}
-.map{position:absolute;inset:0;overflow:hidden;background-color:#e8e7dc;background-image:linear-gradient(28deg,transparent 43%,rgba(255,255,255,.95) 44%,rgba(255,255,255,.95) 47%,transparent 48%),linear-gradient(110deg,transparent 30%,rgba(255,255,255,.94) 31%,rgba(255,255,255,.94) 35%,transparent 36%),linear-gradient(4deg,transparent 70%,rgba(255,255,255,.95) 71%,rgba(255,255,255,.95) 75%,transparent 76%),repeating-linear-gradient(90deg,transparent 0 90px,rgba(166,176,145,.21) 91px 96px),repeating-linear-gradient(0deg,transparent 0 70px,rgba(166,176,145,.16) 71px 75px)}
-.map:before,.map:after{content:"";position:absolute;background:#c9d6bb;border-radius:8px;opacity:.85}
-.map:before{width:130px;height:55px;left:13%;top:12%}
-.map:after{width:170px;height:50px;right:8%;bottom:12%}
-.map-tyumen{background-color:#e9e6de;background-image:linear-gradient(70deg,transparent 41%,rgba(255,255,255,.95) 42%,rgba(255,255,255,.95) 47%,transparent 48%),linear-gradient(130deg,transparent 58%,rgba(255,255,255,.9) 59%,rgba(255,255,255,.9) 64%,transparent 65%),linear-gradient(8deg,transparent 25%,rgba(255,255,255,.9) 26%,rgba(255,255,255,.9) 31%,transparent 32%),repeating-linear-gradient(0deg,transparent 0 61px,rgba(140,155,131,.17) 62px 65px)}
-.map-label{position:absolute;right:12%;top:28%;z-index:1;font:13px CalibriLocal,sans-serif;color:#777}
-.map-marker{position:absolute;top:45%;left:58%;z-index:2;width:30px;height:30px;border:5px solid #2f8ff0;border-radius:50%;background:#fff;color:#1683e8;font-size:11px;display:grid;place-items:center;box-shadow:0 2px 6px #777}
-.map-road{position:absolute;left:-10%;top:60%;height:15px;width:125%;background:#f8dca4;transform:rotate(-14deg);border:4px solid #fff}
+.map-iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.map{position:absolute;inset:0;overflow:hidden}
 .contact-details{position:absolute;z-index:3;left:6%;bottom:7%;width:min(410px,88%);padding:17px 19px;background:#fff;border-radius:15px;box-shadow:0 5px 18px rgba(53,48,34,.13);display:grid;gap:12px}
 .contact-details>div{display:grid;grid-template-columns:22px 1fr 1.4fr;gap:7px;align-items:center;font:13px/1.25 CalibriLocal,Arial,sans-serif;color:#222}
 .contact-details b{font-weight:700}
@@ -138,7 +138,7 @@ button{cursor:pointer}
     .about-layout{gap:35px}.about-gallery img{height:135px}.about-gallery img:nth-child(2),.about-gallery img:nth-child(3){height:125px}
     .discount-card{height:205px}.discount-card img{height:190px}.discount-card p{font-size:20px}.discount-card strong{font-size:39px}
     .specialist-card{min-height:430px;padding:20px}.specialist-photo{height:210px}
-    .booking{padding:30px 25px}.booking-form{gap:10px}.booking-form select,.booking-form input{height:50px;font-size:15px}.button-charcoal{min-width:155px;font-size:19px}.booking-icon{width:50px;height:50px}
+    .booking{padding:30px 25px}.booking-form{gap:10px}.booking-form select,.booking-form input{height:50px;font-size:15px}.button-charcoal{width:100%;min-width:0;height:50px;min-height:50px;font-size:19px}.booking-link{width:100%;min-width:0;height:50px;min-height:50px}
 }
 @media(max-width:640px){
     .page-width,.header{width:calc(100% - 32px)}
@@ -146,7 +146,7 @@ button{cursor:pointer}
     .navigation{display:none;position:absolute;top:64px;left:-16px;right:-16px;padding:12px 22px 19px;background:#fff;box-shadow:0 12px 22px rgba(35,33,25,.11);flex-direction:column;align-items:stretch;gap:0}
     .navigation.is-open{display:flex}
     .navigation a{padding:12px 0;border-bottom:1px solid #eee;font-size:16px}
-    .hero{padding-top:10px}.hero-top{margin-bottom:12px}.slogan{font-size:18px}.hero-top .button{min-width:130px;min-height:42px;padding:0 20px;font-size:14px}.hero-image{border-radius:17px}
+    .hero{padding-top:10px}.hero-top{margin-bottom:12px}.slogan{font-size:19px}.hero-top .button{min-width:130px;min-height:42px;padding:0 20px;font-size:14px}.hero-image{border-radius:17px}
     .section{padding-top:67px}.script-title{font-size:40px;margin-bottom:30px}
     .service-tools{gap:16px}.pet-tab{font-size:14px;min-height:45px;padding:10px 12px}
     .service-search{height:34px;width:90%}.service-search input{font-size:13px}
@@ -177,9 +177,10 @@ button{cursor:pointer}
     .booking{margin-top:68px;padding:21px 14px 18px;border-radius:14px}.booking h2{font-size:22px;margin-bottom:16px}
     .booking-form{display:grid;grid-template-columns:1fr 1fr;gap:8px}
     .booking-form label{max-width:none}.booking-form select,.booking-form input{height:42px;border-radius:10px;padding:0 9px;font-size:12px}
-    .booking-form label:nth-child(3){grid-column:1/-1}
+    .booking-form label:nth-of-type(3){grid-column:1/-1}
     .button-charcoal{grid-column:1;min-width:0;width:100%;height:42px;min-height:42px;font-size:15px;border-radius:10px}
-    .booking-icon{width:42px;height:42px}
+    .booking-link{grid-column:2;min-width:0;width:100%;height:42px;min-height:42px;border-radius:10px}
+    .booking-icon{width:34px;height:34px}
     .contacts-section{padding-top:65px;padding-bottom:70px}.contact-grid{grid-template-columns:1fr;gap:14px}
     .contact-card{height:230px;border-radius:15px}.map{background-size:auto}
     .contact-details{left:4%;bottom:5%;width:92%;padding:12px;gap:8px;border-radius:11px}
@@ -193,6 +194,38 @@ button{cursor:pointer}
     .discount-card p{font-size:12px}.discount-card strong{font-size:27px}
     .specialist-grid{grid-template-columns:1fr;max-width:330px;margin:auto}.specialist-card{min-height:355px}.specialist-photo{height:175px}
     .contact-details>div{font-size:10px}
+}
+/* Tablet booking layout and compact-phone refinements */
+@media (min-width:641px) and (max-width:900px){
+    .booking-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(130px,.9fr) minmax(130px,.9fr);gap:10px}
+    .booking-form label{max-width:none;min-width:0}
+    .booking-form select,.booking-form input{padding-inline:12px}
+    .button-charcoal,.booking-link{width:100%;min-width:0;height:50px;min-height:50px}
+}
+@media(max-width:480px){
+    .specialist-grid{grid-template-columns:1fr;max-width:360px;margin-inline:auto;gap:16px}
+    .specialist-card{min-height:350px;padding:14px}
+    .specialist-photo{height:180px}
+    .service-copy p{font-size:11px}
+    .contact-details>div{grid-template-columns:18px minmax(52px,.7fr) minmax(0,1.3fr);font-size:11px}
+}
+@media(max-width:360px){
+    .page-width,.header{width:calc(100% - 22px)}
+    .hero-top .button{min-width:116px;padding-inline:12px}
+    .pet-tab{font-size:13px;padding-inline:10px}
+    .discount-grid{grid-template-columns:1fr;max-width:360px;margin-inline:auto}
+    .discount-card{height:165px;grid-template-columns:40% 60%}
+    .discount-card img{height:158px}
+    .discount-card p{font-size:15px}
+    .discount-card strong{font-size:32px}
+    .booking-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .booking-form label:nth-of-type(1),.booking-form label:nth-of-type(2),.booking-form label:nth-of-type(3){grid-column:1/-1}
+    .button-charcoal{grid-column:1}
+    .booking-link{grid-column:2;grid-row:4;justify-self:stretch}
+}
+@media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 [hidden]{display:none!important}
 

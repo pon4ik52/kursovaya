@@ -7,7 +7,7 @@
     <meta name="description" content="Груминг-центр «Стая»: бережный уход, стрижки и процедуры для собак, кошек и кроликов.">
     <title>Стая — груминг-центр</title>
     <link rel="icon" href="{{ asset('assets/images/logo.png') }}" type="image/png">
-    <link rel="stylesheet" href="{{ asset('assets/css/site.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/site.css') }}?v=20261130-booking-icon-large">
     <script src="{{ asset('assets/js/site.js') }}" defer></script>
 </head>
 <body>
@@ -155,19 +155,15 @@
             @csrf
             <label>
                 <span class="visually-hidden">Порода животного</span>
-                <select name="breed" id="booking-breed" required>
+                <select name="breed_id" id="booking-breed" required>
                     <option value="">Порода животного</option>
-                    <optgroup label="Собаки">
-                        <option @selected(old('breed') === 'Акита-ину')>Акита-ину</option>
-                        <option @selected(old('breed') === 'Йоркширский терьер')>Йоркширский терьер</option>
-                        <option @selected(old('breed') === 'Алабай')>Алабай</option>
-                        <option @selected(old('breed') === 'Американский стаффордширский терьер')>Американский стаффордширский терьер</option>
-                        <option @selected(old('breed') === 'Другая порода собаки')>Другая порода собаки</option>
-                    </optgroup>
-                    <optgroup label="Кошки и кролики">
-                        <option @selected(old('breed') === 'Кошка')>Кошка</option>
-                        <option @selected(old('breed') === 'Кролик')>Кролик</option>
-                    </optgroup>
+                    @foreach ($breeds->groupBy('animal_type') as $animalType => $animalBreeds)
+                        <optgroup label="{{ ['dog' => 'Собаки', 'cat' => 'Кошки', 'rabbit' => 'Кролики'][$animalType] ?? $animalType }}">
+                            @foreach ($animalBreeds as $breed)
+                                <option value="{{ $breed->id }}" @selected((string) old('breed_id') === (string) $breed->id)>{{ $breed->name }}</option>
+                            @endforeach
+                        </optgroup>
+                    @endforeach
                 </select>
             </label>
             <label>
@@ -183,7 +179,9 @@
                 <input type="tel" name="phone" value="{{ old('phone') }}" placeholder="Номер телефона" maxlength="30" required>
             </label>
             <button type="submit" class="button button-charcoal">Записаться</button>
-            <img class="booking-icon" src="{{ asset('assets/images/booking-icon.png') }}" alt="">
+            <a class="booking-link" href="https://dikidi.ru/371691?p=0.pi" target="_blank" rel="noopener noreferrer" aria-label="Записаться через Dikidi">
+                <img class="booking-icon" src="{{ asset('assets/images/booking-dikidi.png') }}" alt="Dikidi">
+            </a>
         </form>
     </section>
 
@@ -191,19 +189,23 @@
         <h2 class="script-title">Контакты</h2>
         <div class="contact-grid">
             <article class="contact-card">
-                <div class="map map-nizhnevartovsk" aria-label="Схема района груминг-центра в Нижневартовске"><span class="map-label">Чапаева</span><span class="map-marker">●</span><span class="map-road"></span></div>
+                <div class="map">
+                    <iframe class="map-iframe" src="https://yandex.ru/map-widget/v1/?ll=76.605489%2C60.946082&amp;z=16&amp;mode=search&amp;text=СТАЯ%2C%20ул.%20Чапаева%2C%2077%2C%20Нижневартовск&amp;lang=ru_RU" title="Груминг-центр «Стая» на улице Чапаева, 77 в Нижневартовске" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
                 <div class="contact-details">
                     <div><span class="contact-icon">☎</span><b>Телефон</b><a href="tel:+73466251253">+7 (3466) 25-12-53</a></div>
                     <div><span class="contact-icon">✉</span><b>E-mail</b><a href="mailto:staja_kris@mail.ru">staja_kris@mail.ru</a></div>
-                    <div><span class="contact-icon">⌖</span><b>Адрес</b><span>г. Нижневартовск,<br>ул. Чапаева, 77</span></div>
+                    <div><span class="contact-icon">⌖</span><b>Адрес</b><a href="https://yandex.ru/maps/?ll=76.605489%2C60.946082&amp;z=16&amp;mode=search&amp;text=СТАЯ%2C%20ул.%20Чапаева%2C%2077%2C%20Нижневартовск" target="_blank" rel="noopener noreferrer">г. Нижневартовск,<br>ул. Чапаева, 77</a></div>
                 </div>
             </article>
             <article class="contact-card">
-                <div class="map map-tyumen" aria-label="Схема района груминг-центра в Тюмени"><span class="map-label">Червишевский тракт</span><span class="map-marker">●</span><span class="map-road"></span></div>
+                <div class="map">
+                    <iframe class="map-iframe" src="https://yandex.ru/map-widget/v1/?ll=65.524200%2C57.132291&amp;z=16&amp;mode=search&amp;text=СТАЯ%2C%20Червишевский%20тракт%2C%2058%2C%20Тюмень&amp;lang=ru_RU" title="Груминг-центр «Стая» на Червишевском тракте, 58 в Тюмени" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
                 <div class="contact-details">
                     <div><span class="contact-icon">☎</span><b>Телефон</b><a href="tel:+73452564686">+7 (3452) 56-46-86</a></div>
                     <div><span class="contact-icon">✉</span><b>E-mail</b><a href="mailto:staja_kris@mail.ru">staja_kris@mail.ru</a></div>
-                    <div><span class="contact-icon">⌖</span><b>Адрес</b><span>г. Тюмень,<br>Червишевский тракт, 58</span></div>
+                    <div><span class="contact-icon">⌖</span><b>Адрес</b><a href="https://yandex.ru/maps/?ll=65.524200%2C57.132291&amp;z=16&amp;mode=search&amp;text=СТАЯ%2C%20Червишевский%20тракт%2C%2058%2C%20Тюмень" target="_blank" rel="noopener noreferrer">г. Тюмень,<br>Червишевский тракт, 58</a></div>
                 </div>
             </article>
         </div>
@@ -214,7 +216,11 @@
     <div class="footer-inner page-width">
         <div class="footer-left"><b>Стая - Груминг центр</b><span>◷ Ежедневно, 10:00–20:00</span></div>
         <div class="footer-right">
-            <div class="social-icons" aria-label="Социальные сети"><img src="{{ asset('assets/images/footer-map.png') }}" alt="Карты"><img src="{{ asset('assets/images/footer-social.png') }}" alt="Мессенджер"><img src="{{ asset('assets/images/footer-vk.png') }}" alt="ВКонтакте"></div>
+            <div class="social-icons" aria-label="Социальные сети">
+                
+                <a href="https://max.ru/id860319343940_biz" target="_blank" rel="noopener noreferrer" aria-label="Открыть MAX салона «Стая»"><img src="{{ asset('assets/images/footer-social.png') }}" alt="MAX"></a>
+                <a href="https://vk.ru/stajanv" target="_blank" rel="noopener noreferrer" aria-label="Открыть сообщество «Стая» ВКонтакте"><img src="{{ asset('assets/images/footer-map.png') }}" alt="Карты"></a>
+            </div>
             <div class="footer-phones"><a href="tel:+73466251253">+7 (3466) 25-12-53</a><a href="tel:+73452564686">+7 (3452) 56-46-86</a></div>
             <small>© {{ date('Y') }} Стая. Все права защищены.</small>
         </div>
