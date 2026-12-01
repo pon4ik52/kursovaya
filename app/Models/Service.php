@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Service extends Model
 {
@@ -14,5 +15,10 @@ class Service extends Model
     public function breeds(): BelongsToMany
     {
         return $this->belongsToMany(Breed::class)->withPivot('price')->withTimestamps();
+    }
+
+    public function prices(): HasMany
+    {
+        return $this->hasMany(BreedServicePrice::class);
     }
 }

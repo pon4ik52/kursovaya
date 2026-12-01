@@ -7,8 +7,8 @@
     <meta name="description" content="Груминг-центр «Стая»: бережный уход, стрижки и процедуры для собак, кошек и кроликов.">
     <title>Стая — груминг-центр</title>
     <link rel="icon" href="{{ asset('assets/images/logo.png') }}" type="image/png">
-    <link rel="stylesheet" href="{{ asset('assets/css/site.css') }}?v=20261130-booking-icon-large">
-    <script src="{{ asset('assets/js/site.js') }}" defer></script>
+    <link rel="stylesheet" href="{{ asset('assets/css/site.css') }}?v=20261201-auth-text-link">
+    <script src="{{ asset('assets/js/site.js') }}?v=20261201-auth-text-link" defer></script>
 </head>
 <body>
 <header class="header">
@@ -24,6 +24,14 @@
         <a href="#discounts">Скидки</a>
         <a href="#specialists">Специалисты</a>
         <a href="#contacts">Контакты</a>
+        @auth
+            <form method="POST" action="{{ route('logout') }}" class="header-auth-form">
+                @csrf
+                <button class="header-auth" type="submit">Выйти</button>
+            </form>
+        @else
+            <a class="header-auth" href="{{ route('login') }}">Вход / регистрация</a>
+        @endauth
     </nav>
 </header>
 
@@ -40,26 +48,134 @@
         <h1 class="script-title">Наши услуги</h1>
         <div class="service-tools">
             <div class="pet-tabs" role="tablist" aria-label="Выберите питомца">
-                <button class="pet-tab is-active" type="button" role="tab" aria-selected="true" data-pet="dogs">Собаки <span class="paw">●</span></button>
+                <button class="pet-tab is-active" type="button" role="tab" aria-selected="true" data-pet="dogs">Собаки <span class="paw" aria-hidden="true"></span></button>
                 <button class="pet-tab" type="button" role="tab" aria-selected="false" data-pet="small">Кошки и кролики</button>
             </div>
             <label class="service-search">
                 <span class="visually-hidden">Найти услугу или породу</span>
-                <input type="search" id="service-search" placeholder="Найди своего питомца ...">
+                <input type="search" id="service-search" list="dog-breed-suggestions" autocomplete="off" placeholder="Найди своего питомца ...">
                 <span class="search-icon" aria-hidden="true"></span>
             </label>
+            @php
+                $breedImages = [
+                    'Алабай' => 'assets/images/breeds/alabai.png',
+                    'Амстафф' => 'assets/images/breeds/amstaff.png',
+                    'Аусси' => 'assets/images/breeds/aussi.png',
+                    'Бассет-хаунд' => 'assets/images/breeds/basset-hound.png',
+                    'Бигль' => 'assets/images/breeds/beagle.png',
+                    'Бишон-фризе' => 'assets/images/breeds/bichon-frise.png',
+                    'Бульдог' => 'assets/images/breeds/bulldog.png',
+                    'Бультерьер' => 'assets/images/breeds/bullterrier.png',
+                    'Венгерская выжла' => 'assets/images/breeds/hungarian-vizsla.png',
+                    'Вест-хайленд-уайт-терьер' => 'assets/images/breeds/westie.png',
+                    'Вольфшпиц' => 'assets/images/breeds/wolfspitz.png',
+                    'Гриффон' => 'assets/images/breeds/griffon.png',
+                    'Джек-рассел-терьер' => 'assets/images/breeds/jack-russell.png',
+                    'Доберман' => 'assets/images/breeds/doberman.png',
+                    'Дратхаар' => 'assets/images/breeds/drathaar.png',
+                    'Золотистый ретривер' => 'assets/images/breeds/golden-retriever.png',
+                    'Йорк' => 'assets/images/breeds/york.png',
+                    'Кане-корсо' => 'assets/images/breeds/cane-corso.png',
+                    'Карело-финская лайка' => 'assets/images/breeds/laika.png',
+                    'Китайская хохлатая голая' => 'assets/images/breeds/chinese-crested-hairless.png',
+                    'Китайская хохлатая пуховая' => 'assets/images/breeds/chinese-crested-powderpuff.png',
+                    'Колли' => 'assets/images/breeds/collie.png',
+                    'Корги' => 'assets/images/breeds/corgi.png',
+                    'Лабрадор' => 'assets/images/breeds/labrador.png',
+                    'Лайка' => 'assets/images/breeds/laika.png',
+                    'Мальтийская болонка' => 'assets/images/breeds/maltese.png',
+                    'Мальтипу' => 'assets/images/breeds/maltipoo.png',
+                    'Мастиф' => 'assets/images/breeds/mastiff.png',
+                    'Тибетский мастиф' => 'assets/images/breeds/tibetan-mastiff.png',
+                    'Миттельшнауцер' => 'assets/images/breeds/mittel-schnauzer.png',
+                    'Цвергшнауцер' => 'assets/images/breeds/mittel-schnauzer.png',
+                    'Мопс' => 'assets/images/breeds/pug.png',
+                    'Ньюфаундленд' => 'assets/images/breeds/newfoundland.png',
+                    'Овчарка длинношерстная' => 'assets/images/breeds/german-shepherd-long.png',
+                    'Овчарка короткошерстная' => 'assets/images/breeds/german-shepherd-short.png',
+                    'Папийон' => 'assets/images/breeds/papillon.png',
+                    'Пекинес' => 'assets/images/breeds/pekingese.png',
+                    'Пинчер' => 'assets/images/breeds/pinscher.png',
+                    'Питбуль' => 'assets/images/breeds/pitbull.png',
+                    'Пудель той' => 'assets/images/breeds/poodle-toy.png',
+                    'Пудель карликовый' => 'assets/images/breeds/poodle-dwarf.png',
+                    'Пудель малый' => 'assets/images/breeds/poodle-small.png',
+                    'Пудель королевский' => 'assets/images/breeds/poodle-royal.png',
+                    'Ризеншнауцер' => 'assets/images/breeds/giant-schnauzer.png',
+                    'Ротвейлер' => 'assets/images/breeds/rottweiler.png',
+                    'Самоед' => 'assets/images/breeds/samoyed.png',
+                    'Сенбернар' => 'assets/images/breeds/saint-bernard.png',
+                    'Сиба-ину' => 'assets/images/breeds/shiba-inu.png',
+                    'Спаниель' => 'assets/images/breeds/spaniel.png',
+                    'Стаффбуль' => 'assets/images/breeds/staffbull.png',
+                    'Такса' => 'assets/images/breeds/dachshund.png',
+                    'Той-терьер' => 'assets/images/breeds/toy-terrier.png',
+                    'Французский бульдог' => 'assets/images/breeds/french-bulldog.png',
+                    'Хаски' => 'assets/images/breeds/husky.png',
+                    'Чау-чау' => 'assets/images/breeds/chow-chow.png',
+                    'Черный русский терьер' => 'assets/images/breeds/black-russian-terrier.png',
+                    'Чихуахуа' => 'assets/images/breeds/chihuahua.png',
+                    'Ши-тцу' => 'assets/images/breeds/shih-tzu.png',
+                    'Шпиц малого типа' => 'assets/images/breeds/spitz-types.png',
+                    'Шпиц померанского типа' => 'assets/images/breeds/spitz-types.png',
+                    'Шпиц японский' => 'assets/images/breeds/japanese-spitz.png',
+                    'Ягдтерьер' => 'assets/images/breeds/jagdterrier.png',
+                    'Японский хин' => 'assets/images/breeds/japanese-chin.png',
+                    'Акита-ину' => 'assets/images/akita-inu.png',
+                ];
+            @endphp
+            <datalist id="dog-breed-suggestions">
+                @foreach ($breeds as $breed)
+                    @php
+                        $breedImageUrl = $breedImages[$breed->name] ?? match ($breed->animal_type) {
+                            'cat' => 'assets/images/about-1.png',
+                            'rabbit' => 'assets/images/about-4.png',
+                            default => '',
+                        };
+                    @endphp
+                    <option value="{{ $breed->name }}" data-pet="{{ $breed->animal_type }}" data-image-url="{{ $breedImageUrl ? asset($breedImageUrl) : '' }}"></option>
+                @endforeach
+            </datalist>
         </div>
         <div class="breed-feature" id="breed-feature">
             <img class="breed-image" id="breed-image" src="{{ asset('assets/images/akita-inu.png') }}" alt="Акита-ину">
+            <div class="breed-image-placeholder" id="breed-image-placeholder" hidden>Фото этой породы пока нет</div>
             <div class="breed-heading"><strong id="breed-title">АКИТА-ИНУ</strong><span id="breed-subtitle">экспресс-линька</span></div>
-            <div class="price-levels" id="price-levels">
-                <div><span>Младший<br>грумер</span><b>4 400</b></div>
-                <div><span>Грумер</span><b>5 200</b></div>
-                <div><span>Старший<br>грумер</span><b>5 800</b></div>
-                <div><span>Топ-грумер</span><b>6 450</b></div>
+            <div class="price-table-wrap" id="price-table-wrap">
+                <table class="breed-price-table" id="breed-price-table">
+                    <thead>
+                        <tr><th>Услуга</th><th>Младший<br>грумер</th><th>Грумер</th><th>Старший<br>грумер</th><th>Топ-грумер</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <p class="price-empty" id="price-empty" hidden>Цены для этой породы пока не добавлены.</p>
             </div>
-            <p class="small-pet-note" id="small-pet-note" hidden>Подберём комфортный уход и стоимость после консультации с мастером.</p>
+            <div class="small-pets-prices" id="small-pets-prices" hidden>
+                <section class="small-pet-price">
+                    <img class="small-pet-photo" src="{{ asset('assets/images/cats.png') }}" alt="Кошки разных пород">
+                    <h3>Кошки</h3>
+                    <div class="price-table-wrap">
+                        <table class="breed-price-table">
+                            <thead><tr><th>Услуга</th><th>Младший<br>грумер</th><th>Грумер</th><th>Старший<br>грумер</th><th>Топ-грумер</th></tr></thead>
+                            <tbody id="cat-price-table"></tbody>
+                        </table>
+                        <p class="price-empty" id="cat-price-empty" hidden>Цены для кошек пока не добавлены.</p>
+                    </div>
+                </section>
+                <section class="small-pet-price">
+                    <img class="small-pet-photo" src="{{ asset('assets/images/rabbits.png') }}" alt="Кролики разных пород">
+                    <h3>Кролики</h3>
+                    <div class="price-table-wrap">
+                        <table class="breed-price-table">
+                            <thead><tr><th>Услуга</th><th>Младший<br>грумер</th><th>Грумер</th><th>Старший<br>грумер</th><th>Топ-грумер</th></tr></thead>
+                            <tbody id="rabbit-price-table"></tbody>
+                        </table>
+                        <p class="price-empty" id="rabbit-price-empty" hidden>Цены для кроликов пока не добавлены.</p>
+                    </div>
+                </section>
+            </div>
         </div>
+        <script type="application/json" id="breed-price-data">{!! $breedPriceData->toJson(JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) !!}</script>
 
         <h2 class="script-title additional-title">Дополнительно</h2>
         <div class="service-grid" id="service-grid">
@@ -130,17 +246,36 @@
 
     <section class="section page-width specialists-section" id="specialists">
         <h2 class="script-title">Специалисты</h2>
-        <div class="specialist-grid">
-            <article class="specialist-card">
-                <div class="specialist-photo kristina-photo"><img src="{{ asset('assets/images/hero-grooming.png') }}" alt="Кристина — грумер-эксперт" loading="lazy"></div>
-                <h3>Кристина</h3><p>грумер эксперт</p><span>г. Нижневартовск</span><a class="button button-yellow" href="#booking">Записаться</a>
-            </article>
-            <article class="specialist-card">
-                <div class="specialist-photo maksim-photo"><img src="{{ asset('assets/images/staff-maksim.png') }}" alt="Максим — топ-грумер" loading="lazy"></div>
-                <h3>Максим</h3><p>топ грумер</p><span>г. Нижневартовск</span><a class="button button-yellow" href="#booking">Записаться</a>
-            </article>
+        <div class="specialist-slider" data-specialist-slider>
+            <div class="specialist-viewport" data-specialist-viewport tabindex="0" aria-label="Слайдер специалистов">
+                <div class="specialist-grid" data-specialist-track>
+                    @php
+                        $specialists = [
+                            ['name' => 'Кристина', 'title' => 'грумер эксперт', 'image' => 'specialist-kristina.png', 'photo_class' => 'kristina-photo', 'booking_url' => 'https://dikidi.ru/371691?p=1.pi-mi&o=11&m=864267'],
+                            ['name' => 'Максим', 'title' => 'топ грумер', 'image' => 'specialist-maksim.png', 'photo_class' => 'maksim-photo', 'booking_url' => 'https://dikidi.ru/371691?p=1.pi-mi&o=11&m=1037529'],
+                            ['name' => 'Катя', 'title' => 'старший грумер', 'image' => 'specialist-katya.png', 'photo_class' => 'katya-photo', 'booking_url' => 'https://dikidi.ru/371691?p=1.pi-mi&o=11&m=2833980'],
+                            ['name' => 'Елена', 'title' => 'старший грумер', 'image' => 'specialist-elena.png', 'photo_class' => 'elena-photo', 'booking_url' => 'https://dikidi.ru/371691?p=1.pi-mi&o=11&m=3697642'],
+                            ['name' => 'Мария', 'title' => 'младший грумер', 'image' => 'specialist-maria.png', 'photo_class' => 'maria-photo', 'booking_url' => 'https://dikidi.ru/371691?p=1.pi-mi&o=11&m=4455698'],
+                            ['name' => 'Лиана', 'title' => 'младший грумер', 'image' => 'specialist-liana.png', 'photo_class' => 'liana-photo', 'booking_url' => 'https://dikidi.ru/371691?p=1.pi-mi&o=11&m=4507587'],
+                            ['name' => 'Дина', 'title' => 'грумер', 'city' => 'г. Тюмень', 'image' => 'specialist-dina.png', 'photo_class' => 'dina-photo', 'booking_url' => 'https://dikidi.net/ru/profile/1699980/master/4007005'],
+                            ['name' => 'Екатерина', 'title' => 'младший грумер', 'city' => 'г. Тюмень', 'image' => 'specialist-ekaterina.png', 'photo_class' => 'ekaterina-photo', 'booking_url' => 'https://dikidi.net/profile/staya_1699980/'],
+                        ];
+                    @endphp
+                    @for ($i = 0; $i < 8; $i++)
+                        @php($specialist = $specialists[$i % count($specialists)])
+                        <article class="specialist-card">
+                            <div class="specialist-photo {{ $specialist['photo_class'] }}"><img src="{{ asset('assets/images/' . $specialist['image']) }}" alt="{{ $specialist['name'] }} — {{ $specialist['title'] }}" loading="lazy"></div>
+                            <h3>{{ $specialist['name'] }}</h3><p>{{ $specialist['title'] }}</p><span>{{ $specialist['city'] ?? 'г. Нижневартовск' }}</span><a class="button button-yellow" href="{{ $specialist['booking_url'] }}" target="_blank" rel="noopener noreferrer">Записаться</a>
+                        </article>
+                    @endfor
+                </div>
+            </div>
+            <div class="specialist-controls">
+                <button class="specialist-arrow" type="button" data-specialist-prev aria-label="Предыдущие специалисты" disabled>‹</button>
+                <span class="specialist-counter" data-specialist-counter aria-live="polite">1 / 4</span>
+                <button class="specialist-arrow" type="button" data-specialist-next aria-label="Следующие специалисты">›</button>
+            </div>
         </div>
-        <div class="specialist-underline"></div>
     </section>
 
     <section class="booking page-width" id="booking">

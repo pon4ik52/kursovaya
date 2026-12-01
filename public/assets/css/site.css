@@ -24,6 +24,9 @@ button{cursor:pointer}
 .navigation{display:flex;gap:clamp(20px,3vw,48px);align-items:center}
 .navigation a{font-size:14px;color:#33333a;transition:color .18s}
 .navigation a:hover{color:#bf9200}
+.header-auth{display:inline;padding:0;border:0;background:transparent;color:#33333a;font:inherit;white-space:nowrap}
+.header-auth:hover{color:#bf9200}
+.header-auth-form{display:flex;align-items:center;margin:0}
 .menu-button{display:none;border:0;background:transparent;padding:9px}
 .menu-button span{display:block;width:24px;height:2px;background:var(--graphite);margin:5px;border-radius:3px}
 .hero{padding-top:12px}
@@ -41,22 +44,35 @@ button{cursor:pointer}
 .pet-tabs{display:flex;overflow:hidden;border-radius:14px}
 .pet-tab{border:0;background:var(--yellow-light);color:#6b6a70;padding:13px 21px;min-height:54px;font:600 17px MyriadLocal,CalibriLocal,sans-serif}
 .pet-tab.is-active{background:var(--yellow);color:#161617}
-.paw{display:inline-grid;place-items:center;position:relative;margin-left:10px;width:19px;height:12px;font-size:0}
-.paw:before{content:"";position:absolute;width:11px;height:8px;background:#181818;border-radius:50%;bottom:0;left:4px}
-.paw:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:#181818;left:1px;top:0;box-shadow:6px -2px #181818,12px 0 #181818,16px 4px #181818}
+.paw{display:inline-block;vertical-align:middle;margin-left:10px;width:18px;height:18px;background:url('../images/paw-icon.png') center/contain no-repeat}
 .service-search{height:36px;width:min(520px,100%);display:flex;align-items:center;border:1.5px solid #888;border-radius:30px;padding:0 13px}
 .service-search input{width:100%;border:0;outline:0;font:italic 15px CalibriLocal,Arial,sans-serif;color:var(--text);background:transparent}
 .service-search input::placeholder{color:#8b898a}
 .search-icon{width:13px;height:13px;border:2px solid #666;border-radius:50%;position:relative;flex:0 0 auto}
 .search-icon:after{content:"";position:absolute;width:6px;height:2px;background:#666;right:-5px;bottom:-3px;transform:rotate(45deg)}
-.breed-feature{margin:28px auto 42px;display:grid;grid-template-columns:minmax(220px,460px) auto;grid-template-rows:auto auto;justify-content:center;align-items:end;column-gap:24px;max-width:850px;min-height:320px}
-.breed-image{grid-column:1;grid-row:1/3;max-height:300px;width:100%;object-fit:contain}
-.breed-heading{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-self:end;padding-bottom:12px;color:#17171a;font:600 14px/1.3 CalibriLocal,sans-serif}
+.breed-feature{margin:28px auto 42px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;justify-items:center;align-items:center;gap:8px;max-width:850px}
+.breed-image{grid-column:1;grid-row:1;max-height:300px;width:min(100%,520px);height:300px;margin:0 auto;object-fit:contain}
+.breed-image[hidden]{display:none}
+.breed-image-placeholder{grid-column:1;grid-row:1;width:min(100%,520px);height:300px;display:grid;place-items:center;color:var(--muted);font:italic 16px CalibriLocal,sans-serif}
+.breed-image-placeholder[hidden]{display:none}
+.breed-feature.is-small-pets .breed-image,.breed-feature.is-small-pets .breed-image-placeholder{display:none}
+.breed-heading{grid-column:1;grid-row:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0;color:#17171a;font:600 14px/1.3 CalibriLocal,sans-serif}
 .breed-heading strong{font-size:21px}
-.price-levels{grid-column:2;grid-row:2;display:grid;grid-template-columns:repeat(4,minmax(65px,1fr));gap:9px;border-left:1px solid #e2e2e2;padding-left:13px;text-align:center;color:#25252a}
-.price-levels div{display:flex;flex-direction:column;gap:10px;font:11px/1.15 CalibriLocal,sans-serif}
-.price-levels b{font:600 18px/1 MyriadLocal,Arial,sans-serif}
-.small-pet-note{grid-column:2;grid-row:2;max-width:260px;font:14px/1.5 CalibriLocal,sans-serif}
+.price-table-wrap{grid-column:1;grid-row:3;width:min(100%,850px);margin:12px auto 0;overflow-x:auto;border:1px solid #ddd;border-radius:12px;background:#fff;scrollbar-width:thin}
+.breed-price-table{width:100%;min-width:620px;border-collapse:collapse;text-align:center;color:#25252a;font:14px/1.25 CalibriLocal,Arial,sans-serif}
+.breed-price-table th,.breed-price-table td{padding:10px 12px;border:1px solid #e3e1dc}
+.breed-price-table thead th{background:#f8df91;font-weight:700}
+.breed-price-table thead th:first-child{min-width:210px;text-align:left}
+.breed-price-table tbody th{background:#fffaf0;text-align:left;font-weight:700}
+.breed-price-table tbody td{font:600 16px/1 MyriadLocal,Arial,sans-serif;white-space:nowrap}
+.price-empty{margin:0;padding:18px;text-align:center;color:var(--muted);font:14px/1.4 CalibriLocal,Arial,sans-serif}
+.price-empty[hidden]{display:none}
+.small-pets-prices{grid-column:1;grid-row:3;width:min(100%,850px);display:grid;grid-template-columns:1fr;gap:28px;margin:12px auto 0}
+.small-pets-prices[hidden]{display:none}
+.small-pet-price{min-width:0}
+.small-pet-photo{width:min(100%,560px);height:clamp(170px,25vw,280px);object-fit:contain;margin:0 auto 8px}
+.small-pet-price h3{margin:0 0 8px;text-align:center;color:#25252a;font:600 20px/1.2 MyriadLocal,CalibriLocal,sans-serif}
+.small-pet-price .price-table-wrap{width:100%;margin:0}
 .additional-title{margin-top:4px;margin-bottom:42px}
 .service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;row-gap:13px}
 .service-card{min-height:128px;display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:20px;align-items:center;color:#19191b}
@@ -83,17 +99,30 @@ button{cursor:pointer}
 .discount-card p{font:24px/1.15 UkrainianDecor,serif;color:#595960;margin:0}
 .specialists-section{padding-top:89px}
 .specialists-section .script-title{margin-bottom:48px}
-.specialist-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
-.specialist-card{min-height:500px;border:2px solid #aaa9a6;border-radius:20px;padding:25px 28px 26px;display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff}
+.specialist-viewport{overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.specialist-viewport:focus-visible{outline:2px solid var(--graphite);outline-offset:3px}
+.specialist-viewport::-webkit-scrollbar{display:none}
+.specialist-grid{display:flex;gap:32px;width:100%}
+.specialist-card{flex:0 0 calc((100% - 32px)/2);scroll-snap-align:start;min-height:500px;border:2px solid #aaa9a6;border-radius:20px;padding:25px 28px 26px;display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff}
 .specialist-photo{width:86%;height:250px;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#ead8d2}
-.kristina-photo img{width:100%;height:100%;object-fit:cover;object-position:65% 23%}
+.kristina-photo img{width:100%;height:100%;object-fit:cover;object-position:center 28%}
 .maksim-photo{background:linear-gradient(135deg,#f2e9dc,#d9e3dc)}
-.maksim-photo img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.maksim-photo img{width:100%;height:100%;object-fit:cover;object-position:center 28%}
+.katya-photo img{width:100%;height:100%;object-fit:cover;object-position:center 50%}
+.elena-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.maria-photo img{width:100%;height:100%;object-fit:cover;object-position:center 50%}
+.liana-photo img{width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.dina-photo img{width:100%;height:100%;object-fit:cover;object-position:center 50%}
+.ekaterina-photo img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
 .specialist-card h3{font:38px/1.1 UkrainianDecor,serif;color:#17171a;margin:9px 0 2px}
 .specialist-card p{font:600 16px/1.3 MyriadLocal,CalibriLocal,sans-serif;color:#5b5b61;margin:0 0 4px}
 .specialist-card>span{font:14px/1.3 CalibriLocal,sans-serif;color:#5f5f63}
 .specialist-card .button{margin-top:19px;width:60%;min-height:48px}
-.specialist-underline{height:5px;width:41%;background:var(--graphite);margin:13px 0 0}
+.specialist-controls{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:18px}
+.specialist-arrow{width:42px;height:42px;border:1px solid #77746b;border-radius:50%;background:var(--yellow);color:var(--graphite);font:32px/1 CalibriLocal,Arial,sans-serif;display:grid;place-items:center;padding:0}
+.specialist-arrow:disabled{opacity:.42;cursor:default}
+.specialist-arrow:not(:disabled):hover{background:#f5cf5c}
+.specialist-counter{min-width:52px;text-align:center;font:600 14px MyriadLocal,CalibriLocal,sans-serif;color:var(--graphite)}
 .booking{margin-top:110px;border:2px solid #4f4e47;border-radius:20px;background:var(--yellow);padding:34px 44px 37px;text-align:center}
 .booking h2{font:30px/1.2 PacificoLocal,cursive;color:#615c53;margin:0 0 25px}
 .booking-form{display:flex;align-items:center;justify-content:center;gap:14px}
@@ -130,7 +159,7 @@ button{cursor:pointer}
 @media(max-width:900px){
     .page-width,.header{width:min(var(--max),calc(100% - 42px))}
     .header{height:70px}.brand{width:130px}
-    .navigation{gap:20px}.navigation a{font-size:13px}
+    .navigation{gap:16px}.navigation a{font-size:13px}
     .section{padding-top:78px}.script-title{font-size:45px;margin-bottom:38px}
     .service-card{grid-template-columns:100px minmax(0,1fr) auto;gap:13px}
     .service-card img{width:95px;height:98px}
@@ -146,16 +175,23 @@ button{cursor:pointer}
     .navigation{display:none;position:absolute;top:64px;left:-16px;right:-16px;padding:12px 22px 19px;background:#fff;box-shadow:0 12px 22px rgba(35,33,25,.11);flex-direction:column;align-items:stretch;gap:0}
     .navigation.is-open{display:flex}
     .navigation a{padding:12px 0;border-bottom:1px solid #eee;font-size:16px}
+    .header-auth-form{padding:12px 0;border-bottom:1px solid #eee}
+    .navigation .header-auth{font-size:16px}
     .hero{padding-top:10px}.hero-top{margin-bottom:12px}.slogan{font-size:19px}.hero-top .button{min-width:130px;min-height:42px;padding:0 20px;font-size:14px}.hero-image{border-radius:17px}
     .section{padding-top:67px}.script-title{font-size:40px;margin-bottom:30px}
     .service-tools{gap:16px}.pet-tab{font-size:14px;min-height:45px;padding:10px 12px}
     .service-search{height:34px;width:90%}.service-search input{font-size:13px}
-    .breed-feature{min-height:0;margin:23px auto 34px;grid-template-columns:1fr;grid-template-rows:auto auto auto;text-align:center;gap:7px}
-    .breed-image{grid-column:1;grid-row:1;width:min(100%,420px);height:230px;margin:auto}
-    .breed-heading{grid-column:1;grid-row:2;align-items:center;padding:0}.breed-heading strong{font-size:17px}
-    .price-levels{grid-column:1;grid-row:3;max-width:410px;margin:8px auto 0;width:100%;gap:2px;padding-left:0;border-left:0}
-    .price-levels div{font-size:10px;gap:6px}.price-levels b{font-size:14px}
-    .small-pet-note{grid-column:1;grid-row:3;margin:10px auto;max-width:280px}
+    .breed-feature{margin:23px auto 34px;gap:7px;text-align:center}
+    .breed-image{width:min(100%,420px);height:230px}
+    .breed-image-placeholder{width:min(100%,420px);height:230px}
+    .small-pets-prices{gap:20px}
+    .small-pet-photo{height:clamp(150px,48vw,220px)}
+    .breed-heading strong{font-size:17px}
+    .price-table-wrap{margin:8px auto 0;border-radius:9px}
+    .breed-price-table{min-width:560px;font-size:12px}
+    .breed-price-table th,.breed-price-table td{padding:8px 9px}
+    .breed-price-table thead th:first-child{min-width:170px}
+    .breed-price-table tbody td{font-size:14px}
     .additional-title{margin-top:4px;margin-bottom:28px}
     .service-grid{grid-template-columns:1fr;row-gap:6px}
     .service-card{grid-template-columns:76px minmax(0,1fr) auto;gap:10px;min-height:100px;border-bottom:1px solid #eee;padding:7px 0}
@@ -173,7 +209,8 @@ button{cursor:pointer}
     .specialist-photo{width:100%;height:130px;border-radius:10px}
     .specialist-card h3{font-size:25px}.specialist-card p{font-size:12px}.specialist-card>span{font-size:11px}
     .specialist-card .button{width:85%;min-height:36px;padding:0 8px;margin-top:11px;font-size:12px;border-radius:8px}
-    .specialist-underline{height:3px;width:42%;margin-top:9px}
+    .specialist-controls{margin-top:13px}.specialist-arrow{width:38px;height:38px}
+    .specialist-card{flex-basis:100%}.specialist-grid{gap:14px}
     .booking{margin-top:68px;padding:21px 14px 18px;border-radius:14px}.booking h2{font-size:22px;margin-bottom:16px}
     .booking-form{display:grid;grid-template-columns:1fr 1fr;gap:8px}
     .booking-form label{max-width:none}.booking-form select,.booking-form input{height:42px;border-radius:10px;padding:0 9px;font-size:12px}
@@ -192,7 +229,7 @@ button{cursor:pointer}
 @media(max-width:390px){
     .page-width,.header{width:calc(100% - 26px)}
     .discount-card p{font-size:12px}.discount-card strong{font-size:27px}
-    .specialist-grid{grid-template-columns:1fr;max-width:330px;margin:auto}.specialist-card{min-height:355px}.specialist-photo{height:175px}
+    .specialist-card{min-height:355px}.specialist-photo{height:175px}
     .contact-details>div{font-size:10px}
 }
 /* Tablet booking layout and compact-phone refinements */
@@ -203,7 +240,7 @@ button{cursor:pointer}
     .button-charcoal,.booking-link{width:100%;min-width:0;height:50px;min-height:50px}
 }
 @media(max-width:480px){
-    .specialist-grid{grid-template-columns:1fr;max-width:360px;margin-inline:auto;gap:16px}
+    .specialist-grid{gap:16px}
     .specialist-card{min-height:350px;padding:14px}
     .specialist-photo{height:180px}
     .service-copy p{font-size:11px}

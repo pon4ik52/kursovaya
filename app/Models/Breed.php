@@ -21,4 +21,9 @@ class Breed extends Model
     {
         return $this->hasMany(Booking::class);
     }
+
+    public function prices(): HasMany
+    {
+        return $this->hasMany(BreedServicePrice::class);
+    }
 }

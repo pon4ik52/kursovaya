@@ -15,6 +15,7 @@ class BreedSeeder extends Seeder
         Breed::where('name', 'Другая порода собаки')->update(['is_active' => false]);
 
         $dogs = [
+            'Акита-ину',
             'Алабай',
             'Амстафф',
             'Аусси',
