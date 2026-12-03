@@ -7,7 +7,7 @@
     <meta name="description" content="Груминг-центр «Стая»: бережный уход, стрижки и процедуры для собак, кошек и кроликов.">
     <title>Стая — груминг-центр</title>
     <link rel="icon" href="{{ asset('assets/images/logo.png') }}" type="image/png">
-    <link rel="stylesheet" href="{{ asset('assets/css/site.css') }}?v=20261202-admin-button">
+    <link rel="stylesheet" href="{{ asset('assets/css/site.css') }}?v=20261203-account">
     <script src="{{ asset('assets/js/site.js') }}?v=20261201-auth-text-link" defer></script>
 </head>
 <body>
@@ -27,6 +27,8 @@
         @auth
             @if (auth()->user()->isAdmin())
                 <a class="admin-nav-link" href="{{ route('admin.index') }}">Админ-панель</a>
+            @else
+                <a class="account-nav-link" href="{{ route('account') }}">Личный кабинет</a>
             @endif
         @endauth
         @auth
@@ -284,6 +286,9 @@
         @if ($errors->any())
             <div class="form-message error" role="alert">Проверьте поля формы и попробуйте ещё раз.</div>
         @endif
+        @guest
+            <p class="booking-login-note">Чтобы отправить заявку и следить за её статусом, <a href="{{ route('login') }}">войдите</a> или <a href="{{ route('login', ['mode' => 'register']) }}">создайте аккаунт</a>.</p>
+        @else
         <form class="booking-form" method="POST" action="{{ route('booking.store') }}">
             @csrf
             <label>
@@ -316,6 +321,7 @@
                 <img class="booking-icon" src="{{ asset('assets/images/booking-dikidi.png') }}" alt="Dikidi">
             </a>
         </form>
+        @endguest
     </section>
 
     <section class="section page-width contacts-section" id="contacts">

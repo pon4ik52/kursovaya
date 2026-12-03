@@ -35,7 +35,7 @@
     </style>
 </head>
 <body class="auth-page">
-    @php($authMode = old('auth_mode', 'login'))
+    @php($authMode = old('auth_mode', request('mode') === 'register' ? 'register' : 'login'))
     <a class="auth-back" href="{{ route('home') }}">← На главную</a>
     <a class="auth-brand" href="{{ route('home') }}" aria-label="Стая — на главную">
         <img src="{{ asset('assets/images/logo.png') }}" alt="Стая — груминг-центр">

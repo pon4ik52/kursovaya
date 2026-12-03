@@ -26,6 +26,9 @@ button{cursor:pointer}
 .navigation a:hover{color:#bf9200}
 .navigation .admin-nav-link{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border:1px solid #d5a900;border-radius:10px;background:#f4c43d;color:#292821;font-weight:700;white-space:nowrap;transition:background .18s,transform .18s}
 .navigation .admin-nav-link:hover{background:#ffda4a;color:#292821;transform:translateY(-1px)}
+.navigation .account-nav-link{color:#7d6100;font-weight:700}
+.booking-login-note{max-width:780px;margin:0 auto 14px;padding:12px 16px;border:1px solid #e8d486;border-radius:10px;background:#fff9e6;color:#55515a;text-align:center}
+.booking-login-note a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .header-auth{display:inline;padding:0;border:0;background:transparent;color:#33333a;font:inherit;white-space:nowrap}
 .header-auth:hover{color:#bf9200}
 .header-auth-form{display:flex;align-items:center;margin:0}

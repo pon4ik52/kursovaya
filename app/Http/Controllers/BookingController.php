@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Booking;
 use App\Models\Breed;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -11,6 +10,10 @@ class BookingController extends Controller
 {
     public function store(Request $request): RedirectResponse
     {
+        if (! $request->user()) {
+            return redirect()->route('login')->with('status', 'Войдите или зарегистрируйтесь, чтобы отправить заявку и видеть её статус.');
+        }
+
         $validated = $request->validate([
             'breed_id' => ['required', 'integer', 'exists:breeds,id'],
             'city' => ['required', 'in:Нижневартовск,Тюмень'],
@@ -22,11 +25,11 @@ class BookingController extends Controller
             return back()->withErrors(['breed_id' => 'Выберите доступную породу.'])->withInput();
         }
 
-        Booking::create($validated);
+        $request->user()->bookings()->create($validated);
 
-        return redirect()->route('home')->with(
+        return redirect()->route('account')->with(
             'booking_success',
             'Спасибо! Заявка отправлена. Мы свяжемся с вами для подтверждения записи.'
-        )->withFragment('booking');
+        );
     }
 }

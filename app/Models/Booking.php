@@ -7,7 +7,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Booking extends Model
 {
-    protected $fillable = ['breed_id', 'city', 'phone', 'status'];
+    protected $fillable = ['user_id', 'breed_id', 'city', 'phone', 'status'];
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
 
     public function breed(): BelongsTo
     {
