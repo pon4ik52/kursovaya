@@ -7,7 +7,7 @@
     <title>@yield('title', 'Админ-панель') — Стая</title>
     <link rel="icon" href="{{ asset('assets/images/logo.png') }}" type="image/png">
     <link rel="stylesheet" href="{{ asset('assets/css/site.css') }}?v=admin-20261202">
-    <link rel="stylesheet" href="{{ asset('assets/css/admin.css') }}?v=20261202">
+    <link rel="stylesheet" href="{{ asset('assets/css/admin.css') }}?v=20261203-pagination-row">
 </head>
 <body class="admin-page">
     <header class="admin-header">
