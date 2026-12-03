@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(BreedSeeder::class);
         $this->call(BreedServicePriceSeeder::class);
+        $this->call(SpecialistSeeder::class);
 
         // \App\Models\User::factory(10)->create();
 

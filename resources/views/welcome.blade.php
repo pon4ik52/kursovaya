@@ -7,7 +7,7 @@
     <meta name="description" content="Груминг-центр «Стая»: бережный уход, стрижки и процедуры для собак, кошек и кроликов.">
     <title>Стая — груминг-центр</title>
     <link rel="icon" href="{{ asset('assets/images/logo.png') }}" type="image/png">
-    <link rel="stylesheet" href="{{ asset('assets/css/site.css') }}?v=20261201-auth-text-link">
+    <link rel="stylesheet" href="{{ asset('assets/css/site.css') }}?v=20261202-admin-button">
     <script src="{{ asset('assets/js/site.js') }}?v=20261201-auth-text-link" defer></script>
 </head>
 <body>
@@ -24,6 +24,11 @@
         <a href="#discounts">Скидки</a>
         <a href="#specialists">Специалисты</a>
         <a href="#contacts">Контакты</a>
+        @auth
+            @if (auth()->user()->isAdmin())
+                <a class="admin-nav-link" href="{{ route('admin.index') }}">Админ-панель</a>
+            @endif
+        @endauth
         @auth
             <form method="POST" action="{{ route('logout') }}" class="header-auth-form">
                 @csrf
@@ -76,13 +81,14 @@
                     'Золотистый ретривер' => 'assets/images/breeds/golden-retriever.png',
                     'Йорк' => 'assets/images/breeds/york.png',
                     'Кане-корсо' => 'assets/images/breeds/cane-corso.png',
-                    'Карело-финская лайка' => 'assets/images/breeds/laika.png',
+                    'Карело-финская лайка' => 'assets/images/breeds/karelo-finnish-laika.png?v=20261202',
                     'Китайская хохлатая голая' => 'assets/images/breeds/chinese-crested-hairless.png',
                     'Китайская хохлатая пуховая' => 'assets/images/breeds/chinese-crested-powderpuff.png',
                     'Колли' => 'assets/images/breeds/collie.png',
                     'Корги' => 'assets/images/breeds/corgi.png',
                     'Лабрадор' => 'assets/images/breeds/labrador.png',
-                    'Лайка' => 'assets/images/breeds/laika.png',
+                    'Лайка' => 'assets/images/breeds/laika.png?v=20261202',
+                    'Маламут' => 'assets/images/breeds/malamute.png?v=20261202',
                     'Мальтийская болонка' => 'assets/images/breeds/maltese.png',
                     'Мальтипу' => 'assets/images/breeds/maltipoo.png',
                     'Мастиф' => 'assets/images/breeds/mastiff.png',
@@ -246,28 +252,17 @@
 
     <section class="section page-width specialists-section" id="specialists">
         <h2 class="script-title">Специалисты</h2>
+        @if ($specialists->isNotEmpty())
         <div class="specialist-slider" data-specialist-slider>
             <div class="specialist-viewport" data-specialist-viewport tabindex="0" aria-label="Слайдер специалистов">
                 <div class="specialist-grid" data-specialist-track>
-                    @php
-                        $specialists = [
-                            ['name' => 'Кристина', 'title' => 'грумер эксперт', 'image' => 'specialist-kristina.png', 'photo_class' => 'kristina-photo', 'booking_url' => 'https://dikidi.ru/371691?p=1.pi-mi&o=11&m=864267'],
-                            ['name' => 'Максим', 'title' => 'топ грумер', 'image' => 'specialist-maksim.png', 'photo_class' => 'maksim-photo', 'booking_url' => 'https://dikidi.ru/371691?p=1.pi-mi&o=11&m=1037529'],
-                            ['name' => 'Катя', 'title' => 'старший грумер', 'image' => 'specialist-katya.png', 'photo_class' => 'katya-photo', 'booking_url' => 'https://dikidi.ru/371691?p=1.pi-mi&o=11&m=2833980'],
-                            ['name' => 'Елена', 'title' => 'старший грумер', 'image' => 'specialist-elena.png', 'photo_class' => 'elena-photo', 'booking_url' => 'https://dikidi.ru/371691?p=1.pi-mi&o=11&m=3697642'],
-                            ['name' => 'Мария', 'title' => 'младший грумер', 'image' => 'specialist-maria.png', 'photo_class' => 'maria-photo', 'booking_url' => 'https://dikidi.ru/371691?p=1.pi-mi&o=11&m=4455698'],
-                            ['name' => 'Лиана', 'title' => 'младший грумер', 'image' => 'specialist-liana.png', 'photo_class' => 'liana-photo', 'booking_url' => 'https://dikidi.ru/371691?p=1.pi-mi&o=11&m=4507587'],
-                            ['name' => 'Дина', 'title' => 'грумер', 'city' => 'г. Тюмень', 'image' => 'specialist-dina.png', 'photo_class' => 'dina-photo', 'booking_url' => 'https://dikidi.net/ru/profile/1699980/master/4007005'],
-                            ['name' => 'Екатерина', 'title' => 'младший грумер', 'city' => 'г. Тюмень', 'image' => 'specialist-ekaterina.png', 'photo_class' => 'ekaterina-photo', 'booking_url' => 'https://dikidi.net/profile/staya_1699980/'],
-                        ];
-                    @endphp
-                    @for ($i = 0; $i < 8; $i++)
-                        @php($specialist = $specialists[$i % count($specialists)])
+                    @foreach ($specialists as $specialist)
                         <article class="specialist-card">
-                            <div class="specialist-photo {{ $specialist['photo_class'] }}"><img src="{{ asset('assets/images/' . $specialist['image']) }}" alt="{{ $specialist['name'] }} — {{ $specialist['title'] }}" loading="lazy"></div>
-                            <h3>{{ $specialist['name'] }}</h3><p>{{ $specialist['title'] }}</p><span>{{ $specialist['city'] ?? 'г. Нижневартовск' }}</span><a class="button button-yellow" href="{{ $specialist['booking_url'] }}" target="_blank" rel="noopener noreferrer">Записаться</a>
+                            <div class="specialist-photo"><img src="{{ asset($specialist->photo_path) }}" alt="{{ $specialist->name }} — {{ $specialist->title }}" loading="lazy"></div>
+                            <h3>{{ $specialist->name }}</h3><p>{{ $specialist->title }}</p><span>{{ $specialist->city }}</span>
+                            <a class="button button-yellow" href="{{ $specialist->booking_url ?: '#booking' }}" @if ($specialist->booking_url) target="_blank" rel="noopener noreferrer" @endif>Записаться</a>
                         </article>
-                    @endfor
+                    @endforeach
                 </div>
             </div>
             <div class="specialist-controls">
@@ -276,6 +271,9 @@
                 <button class="specialist-arrow" type="button" data-specialist-next aria-label="Следующие специалисты">›</button>
             </div>
         </div>
+        @else
+            <p class="no-results">Список специалистов скоро обновится.</p>
+        @endif
     </section>
 
     <section class="booking page-width" id="booking">

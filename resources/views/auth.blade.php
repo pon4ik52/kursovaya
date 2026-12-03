@@ -45,6 +45,10 @@
         <div class="auth-box">
             <h1 class="auth-title" id="auth-title">{{ $authMode === 'register' ? 'Регистрация' : 'Вход' }}</h1>
 
+            @if (session('status'))
+                <div class="auth-errors" role="status" style="margin:-44px 0 24px;color:#367348;text-align:center">{{ session('status') }}</div>
+            @endif
+
             <form class="auth-form" id="login-form" method="POST" action="{{ route('login.store') }}" @if ($authMode === 'register') hidden @endif>
                 @csrf
                 <input type="hidden" name="auth_mode" value="login">

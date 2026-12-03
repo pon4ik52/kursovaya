@@ -24,6 +24,8 @@ button{cursor:pointer}
 .navigation{display:flex;gap:clamp(20px,3vw,48px);align-items:center}
 .navigation a{font-size:14px;color:#33333a;transition:color .18s}
 .navigation a:hover{color:#bf9200}
+.navigation .admin-nav-link{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border:1px solid #d5a900;border-radius:10px;background:#f4c43d;color:#292821;font-weight:700;white-space:nowrap;transition:background .18s,transform .18s}
+.navigation .admin-nav-link:hover{background:#ffda4a;color:#292821;transform:translateY(-1px)}
 .header-auth{display:inline;padding:0;border:0;background:transparent;color:#33333a;font:inherit;white-space:nowrap}
 .header-auth:hover{color:#bf9200}
 .header-auth-form{display:flex;align-items:center;margin:0}
@@ -105,6 +107,7 @@ button{cursor:pointer}
 .specialist-grid{display:flex;gap:32px;width:100%}
 .specialist-card{flex:0 0 calc((100% - 32px)/2);scroll-snap-align:start;min-height:500px;border:2px solid #aaa9a6;border-radius:20px;padding:25px 28px 26px;display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff}
 .specialist-photo{width:86%;height:250px;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#ead8d2}
+.specialist-photo img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
 .kristina-photo img{width:100%;height:100%;object-fit:cover;object-position:center 28%}
 .maksim-photo{background:linear-gradient(135deg,#f2e9dc,#d9e3dc)}
 .maksim-photo img{width:100%;height:100%;object-fit:cover;object-position:center 28%}
@@ -175,6 +178,7 @@ button{cursor:pointer}
     .navigation{display:none;position:absolute;top:64px;left:-16px;right:-16px;padding:12px 22px 19px;background:#fff;box-shadow:0 12px 22px rgba(35,33,25,.11);flex-direction:column;align-items:stretch;gap:0}
     .navigation.is-open{display:flex}
     .navigation a{padding:12px 0;border-bottom:1px solid #eee;font-size:16px}
+    .navigation .admin-nav-link{align-self:flex-start;margin:12px 0;padding:11px 16px;border:1px solid #d5a900}
     .header-auth-form{padding:12px 0;border-bottom:1px solid #eee}
     .navigation .header-auth{font-size:16px}
     .hero{padding-top:10px}.hero-top{margin-bottom:12px}.slogan{font-size:19px}.hero-top .button{min-width:130px;min-height:42px;padding:0 20px;font-size:14px}.hero-image{border-radius:17px}

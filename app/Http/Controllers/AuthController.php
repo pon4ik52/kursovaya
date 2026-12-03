@@ -45,10 +45,7 @@ class AuthController extends Controller
             'password' => $data['password'],
         ]);
 
-        Auth::login($user);
-        $request->session()->regenerate();
-
-        return redirect()->route('home')->with('status', 'Регистрация прошла успешно.');
+        return redirect()->route('login')->with('status', 'Аккаунт создан. Теперь войдите, используя e-mail и пароль.');
     }
 
     public function logout(Request $request): RedirectResponse
